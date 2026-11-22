@@ -101,9 +101,4 @@ object Main:
     val lexemeStr = s""""${escapeJson(t.lexeme)}""""
     s"""{"kind": $kindStr, "value": $lexemeStr, "line": ${t.line}, "column": ${t.column}}"""
 
-  private def escapeJson(s: String): String =
-    s.replace("\\", "\\\\")
-     .replace("\"", "\\\"")
-     .replace("\n", "\\n")
-     .replace("\r", "\\r")
-     .replace("\t", "\\t")
+  private def escapeJson(s: String): String = Json.esc(s)

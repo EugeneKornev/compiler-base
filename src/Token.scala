@@ -11,9 +11,20 @@ enum TokenType(val kind: String):
   case FALSE extends TokenType("FALSE")
   case DEF extends TokenType("DEF")
   case EXTERN extends TokenType("EXTERN")
+  case CAST extends TokenType("CAST")
+  case STRUCT extends TokenType("STRUCT")
+
+  case INT8 extends TokenType("INT8")
+  case INT16 extends TokenType("INT16")
+  case INT32 extends TokenType("INT32")
+  case INT64 extends TokenType("INT64")
+  case BOOL extends TokenType("BOOL")
+  case STRING extends TokenType("STRING")
+  case VOID extends TokenType("VOID")
 
   case IDENT extends TokenType("IDENT")
   case INT_LITERAL extends TokenType("INT")
+  case STR extends TokenType("STR")
 
   case PLUS extends TokenType("PLUS")
   case MINUS extends TokenType("MINUS")
@@ -36,8 +47,12 @@ enum TokenType(val kind: String):
   case RPAREN extends TokenType("RPAREN")
   case LBRACE extends TokenType("LBRACE")
   case RBRACE extends TokenType("RBRACE")
+  case LBRACKET extends TokenType("LBRACKET")
+  case RBRACKET extends TokenType("RBRACKET")
   case SEMICOLON extends TokenType("SEMI")
   case COMMA extends TokenType("COMMA")
+  case COLON extends TokenType("COLON")
+  case DOT extends TokenType("DOT")
 
   case EOF extends TokenType("EOF")
   case ERROR extends TokenType("ERROR")
