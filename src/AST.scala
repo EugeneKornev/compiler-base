@@ -1,3 +1,22 @@
+object Json:
+  def esc(s: String): String =
+    val sb = StringBuilder()
+    s.foreach {
+      case '\\' => sb.append("\\\\")
+      case '"'  => sb.append("\\\"")
+      case '\n' => sb.append("\\n")
+      case '\r' => sb.append("\\r")
+      case '\t' => sb.append("\\t")
+      case c if c < ' ' => sb.append("\\u").append("%04x".format(c.toInt))
+      case c => sb.append(c)
+    }
+    sb.toString
+
+  def optField(key: String, value: Option[String]): String =
+    value match
+      case Some(v) => s""", "$key": "${esc(v)}""""
+      case None    => ""
+
 trait ASTNode:
   def line: Int
   def column: Int
@@ -13,18 +32,20 @@ trait ASTNode:
 case class Program(elems: List[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "Program"
 
-case class Declare(mut: String, ident: ASTNode, expr: ASTNode, line: Int, column: Int) extends ASTNode:
+// elems = [ident, expr]; declType is None when the annotation is missing/invalid.
+case class Declare(mut: String, ident: ASTNode, expr: ASTNode, line: Int, column: Int, declType: Option[String] = None) extends ASTNode:
   def kind = "Declare"
   def elems = List(ident, expr)
-  override def extraFieldsStr = s""", "mut": "$mut""""
+  override def extraFieldsStr = s""", "mut": "$mut"""" + Json.optField("type", declType)
 
 case class Assign(ident: ASTNode, expr: ASTNode, line: Int, column: Int) extends ASTNode:
   def kind = "Assign"
   def elems = List(ident, expr)
 
-case class Return(expr: ASTNode, line: Int, column: Int) extends ASTNode:
+// expr = None for a bare `return;` (Void functions only).
+case class Return(expr: Option[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "Return"
-  def elems = List(expr)
+  def elems = expr.toList
 
 case class BinOp(op: String, left: ASTNode, right: ASTNode, line: Int, column: Int) extends ASTNode:
   def kind = "BinOp"
@@ -39,7 +60,7 @@ case class UnaryOp(op: String, expr: ASTNode, line: Int, column: Int) extends AS
 case class Ident(name: String, line: Int, column: Int) extends ASTNode:
   def kind = "Ident"
   def elems = List()
-  override def extraFieldsStr = s""", "value": "$name""""
+  override def extraFieldsStr = s""", "value": "${Json.esc(name)}""""
 
 case class IntLiteral(value: String, line: Int, column: Int) extends ASTNode:
   def kind = "IntLiteral"
@@ -50,6 +71,17 @@ case class BoolLiteral(value: Boolean, line: Int, column: Int) extends ASTNode:
   def kind = "BoolLiteral"
   def elems = List()
   override def extraFieldsStr = s""", "value": $value"""
+
+// value holds the DECODED string contents.
+case class StringLiteral(value: String, line: Int, column: Int) extends ASTNode:
+  def kind = "StringLiteral"
+  def elems = List()
+  override def extraFieldsStr = s""", "value": "${Json.esc(value)}""""
+
+case class Cast(expr: ASTNode, targetType: String, line: Int, column: Int) extends ASTNode:
+  def kind = "Cast"
+  def elems = List(expr)
+  override def extraFieldsStr = s""", "type": "${Json.esc(targetType)}""""
 
 case class If(cond: ASTNode, thenBody: ASTNode, elseBody: Option[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "If"
@@ -75,13 +107,22 @@ case class ErrorNode(line: Int, column: Int) extends ASTNode:
   def kind = "Error"
   def elems = List()
 
-case class ExternDecl(name: Ident, params: List[Ident], line: Int, column: Int) extends ASTNode:
+// Positioned at the parameter name; elems = [ident].
+case class Param(ident: Ident, paramType: String, line: Int, column: Int) extends ASTNode:
+  def kind = "Param"
+  def elems = List(ident)
+  def name: String = ident.name
+  override def extraFieldsStr = s""", "type": "${Json.esc(paramType)}""""
+
+case class ExternDecl(name: Ident, params: List[Param], returnType: Option[String], line: Int, column: Int) extends ASTNode:
   def kind = "ExternDecl"
   def elems = name :: params
+  override def extraFieldsStr = Json.optField("returnType", returnType)
 
-case class FuncDecl(name: Ident, params: List[Ident], body: ASTNode, line: Int, column: Int) extends ASTNode:
+case class FuncDecl(name: Ident, params: List[Param], body: ASTNode, returnType: Option[String], line: Int, column: Int) extends ASTNode:
   def kind = "FuncDecl"
   def elems = (name :: params) :+ body
+  override def extraFieldsStr = Json.optField("returnType", returnType)
 
 case class Call(callee: ASTNode, args: List[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "Call"

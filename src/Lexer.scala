@@ -16,7 +16,15 @@ class Lexer(source: String):
     "true" -> TokenType.TRUE,
     "false" -> TokenType.FALSE,
     "def" -> TokenType.DEF,
-    "extern" -> TokenType.EXTERN
+    "extern" -> TokenType.EXTERN,
+    "cast" -> TokenType.CAST,
+    "Int8" -> TokenType.INT8,
+    "Int16" -> TokenType.INT16,
+    "Int32" -> TokenType.INT32,
+    "Int64" -> TokenType.INT64,
+    "Bool" -> TokenType.BOOL,
+    "String" -> TokenType.STRING,
+    "Void" -> TokenType.VOID
   )
 
   def nextToken(): Token =
@@ -42,6 +50,8 @@ class Lexer(source: String):
       case '}' => makeToken(TokenType.RBRACE, "}", startCol)
       case ';' => makeToken(TokenType.SEMICOLON, ";", startCol)
       case ',' => makeToken(TokenType.COMMA, ",", startCol)
+      case ':' => makeToken(TokenType.COLON, ":", startCol)
+      case '"' => lexString(startCol)
 
       case '=' =>
         if matchChar('=') then makeToken(TokenType.EQ, "==", startCol)
@@ -77,6 +87,51 @@ class Lexer(source: String):
   private def errorToken(lexeme: String, startCol: Int): Token =
     hasErrors = true
     Token(TokenType.ERROR, lexeme, line, startCol, errorMessage = Some(s"Invalid character: '$lexeme'"))
+
+  private def stringError(startLine: Int, startCol: Int, msg: String): Token =
+    hasErrors = true
+    Token(TokenType.ERROR, "\"", startLine, startCol, errorMessage = Some(msg))
+
+  // Consumes everything up to EOF, keeping line/column bookkeeping correct.
+  private def skipToEnd(): Unit =
+    while !isAtEnd() do
+      if eatToken() == '\n' then
+        line += 1
+        col = 1
+
+  // The opening quote has already been consumed; startCol is its column.
+  private def lexString(startCol: Int): Token =
+    val startLine = line
+    val sb = StringBuilder()
+    var result: Option[Token] = None
+
+    while result.isEmpty do
+      if isAtEnd() || peek() == '\n' then
+        // Unterminated: ONE error token, the rest of the input is swallowed.
+        skipToEnd()
+        result = Some(stringError(startLine, startCol, "Unterminated string literal"))
+      else
+        val ch = eatToken()
+        if ch == '"' then
+          result = Some(Token(TokenType.STR, sb.toString, startLine, startCol))
+        else if ch == '\\' then
+          val decoded: Option[Char] = peek() match
+            case 'n'  => Some('\n')
+            case 't'  => Some('\t')
+            case '\\' => Some('\\')
+            case '"'  => Some('"')
+            case _    => None
+          decoded match
+            case Some(e) =>
+              eatToken()
+              sb.append(e)
+            case None =>
+              // Resume scanning right after the backslash.
+              result = Some(stringError(startLine, startCol, "Invalid escape sequence"))
+        else
+          sb.append(ch)
+
+    result.get
 
   private def lexNumber(firstChar: Char, startCol: Int): Token =
     val sb = StringBuilder(firstChar.toString)
