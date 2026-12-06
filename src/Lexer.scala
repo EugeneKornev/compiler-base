@@ -44,6 +44,7 @@ class Lexer(source: String):
       case '-' => makeToken(TokenType.MINUS, "-", startCol)
       case '*' => makeToken(TokenType.STAR, "*", startCol)
       case '/' => makeToken(TokenType.SLASH, "/", startCol)
+      case '%' => makeToken(TokenType.MOD, "%", startCol)
       case '(' => makeToken(TokenType.LPAREN, "(", startCol)
       case ')' => makeToken(TokenType.RPAREN, ")", startCol)
       case '{' => makeToken(TokenType.LBRACE, "{", startCol)
@@ -92,14 +93,12 @@ class Lexer(source: String):
     hasErrors = true
     Token(TokenType.ERROR, "\"", startLine, startCol, errorMessage = Some(msg))
 
-  // Consumes everything up to EOF, keeping line/column bookkeeping correct.
   private def skipToEnd(): Unit =
     while !isAtEnd() do
       if eatToken() == '\n' then
         line += 1
         col = 1
 
-  // The opening quote has already been consumed; startCol is its column.
   private def lexString(startCol: Int): Token =
     val startLine = line
     val sb = StringBuilder()
@@ -107,7 +106,6 @@ class Lexer(source: String):
 
     while result.isEmpty do
       if isAtEnd() || peek() == '\n' then
-        // Unterminated: ONE error token, the rest of the input is swallowed.
         skipToEnd()
         result = Some(stringError(startLine, startCol, "Unterminated string literal"))
       else
@@ -126,7 +124,6 @@ class Lexer(source: String):
               eatToken()
               sb.append(e)
             case None =>
-              // Resume scanning right after the backslash.
               result = Some(stringError(startLine, startCol, "Invalid escape sequence"))
         else
           sb.append(ch)

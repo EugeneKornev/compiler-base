@@ -29,6 +29,7 @@ enum TokenType(val kind: String):
   case MINUS extends TokenType("MINUS")
   case STAR extends TokenType("MULT")
   case SLASH extends TokenType("DIV")
+  case MOD extends TokenType("MOD")
 
   case EQ extends TokenType("EQ")
   case NE extends TokenType("NE")

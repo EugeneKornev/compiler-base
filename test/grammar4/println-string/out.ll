@@ -12,3 +12,4 @@ entry:
   call void @println_string(ptr @.str.0)
   ret i64 0
 }
+

@@ -6,7 +6,6 @@ class Parser(tokenList: List[Token]):
 
   private var scopes: List[Map[String, String]] = List(Map())
   private var loopDepth = 0
-  // Declared return type of the function being parsed (None: unknown/invalid).
   private var currentRet: Option[String] = None
 
   private def current: Token =
@@ -77,8 +76,6 @@ class Parser(tokenList: List[Token]):
 
   private val TypeKinds = Set("INT8", "INT16", "INT32", "INT64", "BOOL", "STRING")
 
-  // `type` production: never accepts Void. A stray Void token is consumed (so
-  // that recovery points land after it) and reported; the placeholder type is Int64.
   private def parseType(): String =
     val t = current
     if TypeKinds.contains(t.tokenType.kind) then
@@ -89,7 +86,6 @@ class Parser(tokenList: List[Token]):
       if at("VOID") then advance()
       "Int64"
 
-  // `: returnType` after the parameter list. None when missing/invalid.
   private def parseReturnType(): Option[String] =
     if !at("COLON") then
       hasErrors = true
@@ -125,7 +121,6 @@ class Parser(tokenList: List[Token]):
         advance()
         params = params :+ Param(ident, parseType(), t.line, t.column)
       else
-        // Missing parameter type: the rest of the header is abandoned.
         hasErrors = true
         params = params :+ Param(ident, "Int64", t.line, t.column)
         derailed = true
@@ -160,8 +155,6 @@ class Parser(tokenList: List[Token]):
     val h = parseHeader()
 
     if h.derailed then
-      // Skip to the opening brace; the body is dropped as an EMPTY block
-      // positioned at the first token after '{', then skipped to its match.
       while !at("LBRACE") && !at("SEMI") && !at("DEF") && !at("EXTERN") && !at("EOF") do advance()
       if at("LBRACE") then
         advance()
@@ -193,7 +186,6 @@ class Parser(tokenList: List[Token]):
     loopDepth = savedLoop
     currentRet = savedRet
 
-    // Only known non-Void functions must return on every path.
     if h.returnType.exists(_ != "Void") && !alwaysReturns(body) then hasErrors = true
     FuncDecl(h.name, h.params, body, h.returnType, defToken.line, defToken.column)
 
@@ -216,8 +208,6 @@ class Parser(tokenList: List[Token]):
     }
     if !hasMain then hasErrors = true
 
-    // isStmt: the node sits in statement position (direct child of a Block or the
-    // body of an if/while), so a Void call is allowed. Everywhere else is a value context.
     def walk(n: ASTNode, isStmt: Boolean): Unit =
       n match
         case c: Call =>
@@ -337,7 +327,6 @@ class Parser(tokenList: List[Token]):
     def register(): Unit =
       if idToken.lexeme.nonEmpty then declare(idToken.lexeme, mut)
 
-    // Mandatory `: Type` annotation.
     var declType: Option[String] = None
     if at("COLON") then
       advance()
@@ -386,13 +375,11 @@ class Parser(tokenList: List[Token]):
 
     if at("SEMI") then
       advance()
-      // Bare `return;` is only legal in Void functions.
       if !isVoid then hasErrors = true
       Return(None, retToken.line, retToken.column)
     else
       val expr = parseExpression()
       expectSemi()
-      // `return expr;` is illegal in Void functions.
       if isVoid then hasErrors = true
       Return(Some(expr), retToken.line, retToken.column)
 
@@ -427,7 +414,7 @@ class Parser(tokenList: List[Token]):
     leftAssoc(Set("PLUS", "MINUS"))(() => parseMultiplicative())
 
   private def parseMultiplicative(): ASTNode =
-    leftAssoc(Set("MULT", "DIV"))(() => parseUnary())
+    leftAssoc(Set("MULT", "DIV", "MOD"))(() => parseUnary())
 
   private def parseUnary(): ASTNode =
     if at("NOT") || at("MINUS") then
@@ -497,9 +484,6 @@ class Parser(tokenList: List[Token]):
         hasErrors = true
         ErrorNode(t.line, t.column)
 
-  // After `cast`: expects `<Type>(expr)`. On a missing `<`, the Cast keeps a single
-  // Error child positioned at the synchronization point (the next ; } or EOF);
-  // a following `;` is consumed.
   private def parseCastRest(castToken: Token): ASTNode =
     if !at("LT") then
       hasErrors = true

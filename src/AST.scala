@@ -32,7 +32,6 @@ trait ASTNode:
 case class Program(elems: List[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "Program"
 
-// elems = [ident, expr]; declType is None when the annotation is missing/invalid.
 case class Declare(mut: String, ident: ASTNode, expr: ASTNode, line: Int, column: Int, declType: Option[String] = None) extends ASTNode:
   def kind = "Declare"
   def elems = List(ident, expr)
@@ -42,7 +41,6 @@ case class Assign(ident: ASTNode, expr: ASTNode, line: Int, column: Int) extends
   def kind = "Assign"
   def elems = List(ident, expr)
 
-// expr = None for a bare `return;` (Void functions only).
 case class Return(expr: Option[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "Return"
   def elems = expr.toList
@@ -72,7 +70,6 @@ case class BoolLiteral(value: Boolean, line: Int, column: Int) extends ASTNode:
   def elems = List()
   override def extraFieldsStr = s""", "value": $value"""
 
-// value holds the DECODED string contents.
 case class StringLiteral(value: String, line: Int, column: Int) extends ASTNode:
   def kind = "StringLiteral"
   def elems = List()
@@ -107,7 +104,6 @@ case class ErrorNode(line: Int, column: Int) extends ASTNode:
   def kind = "Error"
   def elems = List()
 
-// Positioned at the parameter name; elems = [ident].
 case class Param(ident: Ident, paramType: String, line: Int, column: Int) extends ASTNode:
   def kind = "Param"
   def elems = List(ident)

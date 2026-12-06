@@ -23,8 +23,6 @@ class CodeGen:
   private var currentRet: String = "Int64"
   private var sigs: Map[String, Sig] = Map()
 
-  // ---------------------------------------------------------------- types
-
   private val IntTypes = Set("Int8", "Int16", "Int32", "Int64")
   private val CmpOps = Set("==", "!=", "<", ">", "<=", ">=")
 
@@ -60,7 +58,6 @@ class CodeGen:
     case "String" => "null"
     case _        => "0"
 
-  /** Wrap an integer literal into the signed range of its context type. */
   private def intConst(text: String, tpe: String): String =
     val w = bits(tpe)
     val parsed =
@@ -71,8 +68,6 @@ class CodeGen:
     val half = BigInt(1) << (w - 1)
     if v >= half then v -= modulus
     v.toString
-
-  // ---------------------------------------------------------------- helpers
 
   private def error(n: ASTNode, msg: String): Unit =
     hasErrors = true
@@ -115,7 +110,6 @@ class CodeGen:
     case _: Block => stmt(n)
     case _        => withScope(stmt(n))
 
-  /** Value usable under `target`; reports a type error and yields a dummy otherwise. */
   private def coerce(v: Typed, target: String, n: ASTNode): String =
     if v.tpe == target then v.value
     else
@@ -133,8 +127,6 @@ class CodeGen:
     else
       error(n, s"logical operators require Bool operands, got ${v.tpe}")
       "false"
-
-  // ---------------------------------------------------------------- strings
 
   private def internString(s: String): String =
     stringPool.get(s) match
@@ -158,8 +150,6 @@ class CodeGen:
     if !strcmpDeclared then
       strcmpDeclared = true
       if !sigs.contains("strcmp") then extraDecls.append("declare i32 @strcmp(ptr, ptr)\n")
-
-  // ---------------------------------------------------------------- module
 
   def generate(program: Program): String =
     sigs = Map()
@@ -235,8 +225,7 @@ class CodeGen:
     out.append("}\n\n")
     out.toString
 
-  // ---------------------------------------------------------------- statements
-
+  
   private def stmt(n: ASTNode): Unit =
     if terminated then startBlock(newLabel("dead"))
     n match
@@ -342,7 +331,6 @@ class CodeGen:
 
     startBlock(endL)
 
-  /** Grammar 4 conditions are Bool (i1) and branch directly. */
   private def cond(e: ASTNode): String =
     val v = expr(e, Some("Bool"))
     v.tpe match
@@ -359,9 +347,7 @@ class CodeGen:
         error(e, s"condition must produce a value, got ${v.tpe}")
         "false"
 
-  // ---------------------------------------------------------------- expressions
-
-  /** Type of an expression without emitting code; None = untyped integer literal. */
+  
   private def inferType(n: ASTNode, expected: Option[String]): Option[String] = n match
     case _: IntLiteral                    => None
     case _: BoolLiteral                   => Some("Bool")
@@ -403,7 +389,6 @@ class CodeGen:
 
     case c: Cast =>
       val target = c.targetType
-      // An untyped integer literal adopts the cast target directly (no instruction).
       val innerExpected = if isInt(target) then Some(target) else None
       convert(expr(c.expr, innerExpected), target, c)
 
@@ -493,7 +478,6 @@ class CodeGen:
     Typed(t, "Bool")
 
   private def genBinOp(op: String, l: ASTNode, r: ASTNode, n: ASTNode, expected: Option[String]): Typed =
-    // Comparison results are Bool, but their operands must NOT inherit that context.
     val ctx = if isCmp(op) then None else expected.filter(isInt)
     val opTy = inferType(l, ctx).orElse(inferType(r, ctx)).orElse(ctx).getOrElse("Int64")
     val a = expr(l, Some(opTy))
@@ -535,6 +519,7 @@ class CodeGen:
         case "-" => "sub"
         case "*" => "mul"
         case "/" => "sdiv"
+        case "%" => "srem"
         case _ =>
           error(n, s"unknown operator '$op'")
           "add"
