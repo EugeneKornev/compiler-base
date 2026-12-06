@@ -5,23 +5,19 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %x = alloca i64, align 8
-  store i64 1, ptr %x, align 8
-  %y = alloca i1, align 1
-  %x1 = load i64, ptr %x, align 8
-  %trunctmp = trunc i64 %x1 to i1
-  store i1 %trunctmp, ptr %y, align 1
-  %y2 = load i1, ptr %y, align 1
-  br i1 %y2, label %then, label %else
-
-then:                                             ; preds = %entry
+  %v.x.1 = alloca i64, align 8
+  %v.y.4 = alloca i1, align 1
+  store i64 1, ptr %v.x.1, align 8
+  %t.2 = load i64, ptr %v.x.1, align 8
+  %t.3 = trunc i64 %t.2 to i1
+  store i1 %t.3, ptr %v.y.4, align 1
+  %t.5 = load i1, ptr %v.y.4, align 1
+  br i1 %t.5, label %if.then.1, label %if.else.3
+if.then.1:
   ret i64 1
-  br label %ifmerge
-
-ifmerge:                                          ; preds = %else, %then
+if.else.3:
   ret i64 0
-
-else:                                             ; preds = %entry
+if.end.2:
   ret i64 0
-  br label %ifmerge
 }
+

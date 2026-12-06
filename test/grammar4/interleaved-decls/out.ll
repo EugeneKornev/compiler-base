@@ -12,10 +12,10 @@ declare void @println_int(i64)
 
 define i64 @baz(i64 %0) {
 entry:
-  %y = alloca i64, align 8
-  store i64 %0, ptr %y, align 8
-  %y1 = load i64, ptr %y, align 8
-  ret i64 %y1
+  %v.y.1 = alloca i64, align 8
+  store i64 %0, ptr %v.y.1, align 8
+  %t.2 = load i64, ptr %v.y.1, align 8
+  ret i64 %t.2
 }
 
 declare void @putchar(i8)
@@ -24,8 +24,9 @@ define i64 @main() {
 entry:
   call void @putchar(i8 66)
   call void @putchar(i8 10)
-  %calltmp = call i64 @baz(i64 42)
-  call void @println_int(i64 %calltmp)
-  %calltmp1 = call i64 @bar()
-  ret i64 %calltmp1
+  %t.3 = call i64 @baz(i64 42)
+  call void @println_int(i64 %t.3)
+  %t.4 = call i64 @bar()
+  ret i64 %t.4
 }
+

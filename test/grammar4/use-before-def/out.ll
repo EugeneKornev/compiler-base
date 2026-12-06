@@ -5,15 +5,16 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %calltmp = call i64 @helper(i64 5)
-  ret i64 %calltmp
+  %t.1 = call i64 @helper(i64 5)
+  ret i64 %t.1
 }
 
 define i64 @helper(i64 %0) {
 entry:
-  %x = alloca i64, align 8
-  store i64 %0, ptr %x, align 8
-  %x1 = load i64, ptr %x, align 8
-  %addtmp = add i64 %x1, 1
-  ret i64 %addtmp
+  %v.x.2 = alloca i64, align 8
+  store i64 %0, ptr %v.x.2, align 8
+  %t.3 = load i64, ptr %v.x.2, align 8
+  %t.4 = add i64 %t.3, 1
+  ret i64 %t.4
 }
+

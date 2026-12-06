@@ -1,0 +1,29 @@
+extern def putchar(c: Int64): Int64;
+
+def printInt(n: Int64): Int64 {
+    if (n < 0) {
+        putchar(45);
+        printInt(-n);
+    } else {
+        if (n >= 10) {
+            printInt(n / 10);
+        }
+        putchar(48 + n % 10);
+    }
+    return 0;
+}
+
+def gcd(a: Int64, b: Int64): Int64 {
+    while (b > 0) {
+        val t: Int64 = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+
+def main(): Int64 {
+    printInt(gcd(462, 1071));
+    putchar(10);
+    return 0;
+}
