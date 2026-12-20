@@ -7,26 +7,27 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %p = alloca %Point, align 8
-  store %Point zeroinitializer, ptr %p, align 8
-  %arr = alloca [8 x i64], align 8
-  store [8 x i64] zeroinitializer, ptr %arr, align 8
-  %fieldaddr = getelementptr inbounds nuw %Point, ptr %p, i32 0, i32 0
-  store i64 100, ptr %fieldaddr, align 8
-  %fieldaddr1 = getelementptr inbounds nuw %Point, ptr %p, i32 0, i32 1
-  store i64 150, ptr %fieldaddr1, align 8
-  %subsaddr = getelementptr [8 x i64], ptr %arr, i32 0, i64 0
-  %fieldaddr2 = getelementptr inbounds nuw %Point, ptr %p, i32 0, i32 0
-  %fieldtmp = load i64, ptr %fieldaddr2, align 8
-  store i64 %fieldtmp, ptr %subsaddr, align 8
-  %subsaddr3 = getelementptr [8 x i64], ptr %arr, i32 0, i64 1
-  %fieldaddr4 = getelementptr inbounds nuw %Point, ptr %p, i32 0, i32 1
-  %fieldtmp5 = load i64, ptr %fieldaddr4, align 8
-  store i64 %fieldtmp5, ptr %subsaddr3, align 8
-  %subsaddr6 = getelementptr [8 x i64], ptr %arr, i32 0, i64 0
-  %substmp = load i64, ptr %subsaddr6, align 8
-  %subsaddr7 = getelementptr [8 x i64], ptr %arr, i32 0, i64 1
-  %substmp8 = load i64, ptr %subsaddr7, align 8
-  %addtmp = add i64 %substmp, %substmp8
-  ret i64 %addtmp
+  %v.p.1 = alloca %Point, align 8
+  %v.arr.2 = alloca [8 x i64], align 8
+  store %Point zeroinitializer, ptr %v.p.1, align 8
+  store [8 x i64] zeroinitializer, ptr %v.arr.2, align 8
+  %t.3 = getelementptr inbounds nuw %Point, ptr %v.p.1, i32 0, i32 0
+  store i64 100, ptr %t.3, align 8
+  %t.4 = getelementptr inbounds nuw %Point, ptr %v.p.1, i32 0, i32 1
+  store i64 150, ptr %t.4, align 8
+  %t.5 = getelementptr [8 x i64], ptr %v.arr.2, i32 0, i64 0
+  %t.6 = getelementptr inbounds nuw %Point, ptr %v.p.1, i32 0, i32 0
+  %t.7 = load i64, ptr %t.6, align 8
+  store i64 %t.7, ptr %t.5, align 8
+  %t.8 = getelementptr [8 x i64], ptr %v.arr.2, i32 0, i64 1
+  %t.9 = getelementptr inbounds nuw %Point, ptr %v.p.1, i32 0, i32 1
+  %t.10 = load i64, ptr %t.9, align 8
+  store i64 %t.10, ptr %t.8, align 8
+  %t.11 = getelementptr [8 x i64], ptr %v.arr.2, i32 0, i64 0
+  %t.12 = load i64, ptr %t.11, align 8
+  %t.13 = getelementptr [8 x i64], ptr %v.arr.2, i32 0, i64 1
+  %t.14 = load i64, ptr %t.13, align 8
+  %t.15 = add i64 %t.12, %t.14
+  ret i64 %t.15
 }
+

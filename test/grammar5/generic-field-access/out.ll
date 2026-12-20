@@ -7,20 +7,21 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %r = alloca %Rectangle, align 8
-  store %Rectangle zeroinitializer, ptr %r, align 8
-  %fieldaddr = getelementptr inbounds nuw %Rectangle, ptr %r, i32 0, i32 0
-  store i64 6, ptr %fieldaddr, align 8
-  %fieldaddr1 = getelementptr inbounds nuw %Rectangle, ptr %r, i32 0, i32 1
-  store i64 7, ptr %fieldaddr1, align 8
-  %area = alloca i64, align 8
-  store i64 0, ptr %area, align 8
-  %fieldaddr2 = getelementptr inbounds nuw %Rectangle, ptr %r, i32 0, i32 0
-  %fieldtmp = load i64, ptr %fieldaddr2, align 8
-  %fieldaddr3 = getelementptr inbounds nuw %Rectangle, ptr %r, i32 0, i32 1
-  %fieldtmp4 = load i64, ptr %fieldaddr3, align 8
-  %multmp = mul i64 %fieldtmp, %fieldtmp4
-  store i64 %multmp, ptr %area, align 8
-  %area5 = load i64, ptr %area, align 8
-  ret i64 %area5
+  %v.r.1 = alloca %Rectangle, align 8
+  %v.area.4 = alloca i64, align 8
+  store %Rectangle zeroinitializer, ptr %v.r.1, align 8
+  %t.2 = getelementptr inbounds nuw %Rectangle, ptr %v.r.1, i32 0, i32 0
+  store i64 6, ptr %t.2, align 8
+  %t.3 = getelementptr inbounds nuw %Rectangle, ptr %v.r.1, i32 0, i32 1
+  store i64 7, ptr %t.3, align 8
+  store i64 0, ptr %v.area.4, align 8
+  %t.5 = getelementptr inbounds nuw %Rectangle, ptr %v.r.1, i32 0, i32 0
+  %t.6 = load i64, ptr %t.5, align 8
+  %t.7 = getelementptr inbounds nuw %Rectangle, ptr %v.r.1, i32 0, i32 1
+  %t.8 = load i64, ptr %t.7, align 8
+  %t.9 = mul i64 %t.6, %t.8
+  store i64 %t.9, ptr %v.area.4, align 8
+  %t.10 = load i64, ptr %v.area.4, align 8
+  ret i64 %t.10
 }
+

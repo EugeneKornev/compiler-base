@@ -5,20 +5,21 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %x = alloca i8, align 1
-  store i8 42, ptr %x, align 1
-  %y = alloca i16, align 2
-  %x1 = load i8, ptr %x, align 1
-  %sexttmp = sext i8 %x1 to i16
-  store i16 %sexttmp, ptr %y, align 2
-  %z = alloca i32, align 4
-  %y2 = load i16, ptr %y, align 2
-  %sexttmp3 = sext i16 %y2 to i32
-  store i32 %sexttmp3, ptr %z, align 4
-  %w = alloca i64, align 8
-  %z4 = load i32, ptr %z, align 4
-  %sexttmp5 = sext i32 %z4 to i64
-  store i64 %sexttmp5, ptr %w, align 8
-  %w6 = load i64, ptr %w, align 8
-  ret i64 %w6
+  %v.x.1 = alloca i8, align 1
+  %v.y.4 = alloca i16, align 2
+  %v.z.7 = alloca i32, align 4
+  %v.w.10 = alloca i64, align 8
+  store i8 42, ptr %v.x.1, align 1
+  %t.2 = load i8, ptr %v.x.1, align 1
+  %t.3 = sext i8 %t.2 to i16
+  store i16 %t.3, ptr %v.y.4, align 2
+  %t.5 = load i16, ptr %v.y.4, align 2
+  %t.6 = sext i16 %t.5 to i32
+  store i32 %t.6, ptr %v.z.7, align 4
+  %t.8 = load i32, ptr %v.z.7, align 4
+  %t.9 = sext i32 %t.8 to i64
+  store i64 %t.9, ptr %v.w.10, align 8
+  %t.11 = load i64, ptr %v.w.10, align 8
+  ret i64 %t.11
 }
+

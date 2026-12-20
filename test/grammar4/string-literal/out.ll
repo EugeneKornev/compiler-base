@@ -8,9 +8,10 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %s = alloca ptr, align 8
-  store ptr @.str.0, ptr %s, align 8
-  %msg = alloca ptr, align 8
-  store ptr @.str.1, ptr %msg, align 8
+  %v.s.1 = alloca ptr, align 8
+  %v.msg.2 = alloca ptr, align 8
+  store ptr @.str.0, ptr %v.s.1, align 8
+  store ptr @.str.1, ptr %v.msg.2, align 8
   ret i64 0
 }
+

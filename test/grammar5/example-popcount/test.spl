@@ -1,0 +1,32 @@
+extern def putchar(c: Int64): Int64;
+
+def printInt(n: Int64): Int64 {
+    if (n < 0) {
+        putchar(45);
+        printInt(-n);
+    } else {
+        if (n >= 10) {
+            printInt(n / 10);
+        }
+        putchar(48 + n % 10);
+    }
+    return 0;
+}
+
+def popcount(n: Int64): Int64 {
+    var c: Int64 = 0;
+    var v: Int64 = n;
+    while (v > 0) {
+        if (v % 2 == 1) {
+            c = c + 1;
+        }
+        v = v / 2;
+    }
+    return c;
+}
+
+def main(): Int64 {
+    printInt(popcount(255));
+    putchar(10);
+    return 0;
+}

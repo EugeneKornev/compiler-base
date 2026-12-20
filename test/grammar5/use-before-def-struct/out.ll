@@ -9,14 +9,15 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %c = alloca %Config, align 8
-  store %Config zeroinitializer, ptr %c, align 8
-  %fieldaddr = getelementptr inbounds nuw %Config, ptr %c, i32 0, i32 0
-  store i64 3, ptr %fieldaddr, align 8
-  %fieldaddr1 = getelementptr inbounds nuw %Config, ptr %c, i32 0, i32 1
-  store ptr @.str.0, ptr %fieldaddr1, align 8
-  %fieldaddr2 = getelementptr inbounds nuw %Config, ptr %c, i32 0, i32 0
-  %fieldtmp = load i64, ptr %fieldaddr2, align 8
-  %addtmp = add i64 %fieldtmp, 4
-  ret i64 %addtmp
+  %v.c.1 = alloca %Config, align 8
+  store %Config zeroinitializer, ptr %v.c.1, align 8
+  %t.2 = getelementptr inbounds nuw %Config, ptr %v.c.1, i32 0, i32 0
+  store i64 3, ptr %t.2, align 8
+  %t.3 = getelementptr inbounds nuw %Config, ptr %v.c.1, i32 0, i32 1
+  store ptr @.str.0, ptr %t.3, align 8
+  %t.4 = getelementptr inbounds nuw %Config, ptr %v.c.1, i32 0, i32 0
+  %t.5 = load i64, ptr %t.4, align 8
+  %t.6 = add i64 %t.5, 4
+  ret i64 %t.6
 }
+

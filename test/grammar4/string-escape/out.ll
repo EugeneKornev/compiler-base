@@ -5,15 +5,16 @@ target triple = "x86_64-unknown-linux-gnu"
 
 @.str.0 = private constant [14 x i8] c"hello\0Aworld\09!\00"
 @.str.1 = private constant [13 x i8] c"quote \22 here\00"
-@.str.2 = private constant [11 x i8] c"back\\slash\00"
+@.str.2 = private constant [11 x i8] c"back\5Cslash\00"
 
 define i64 @main() {
 entry:
-  %s = alloca ptr, align 8
-  store ptr @.str.0, ptr %s, align 8
-  %t = alloca ptr, align 8
-  store ptr @.str.1, ptr %t, align 8
-  %u = alloca ptr, align 8
-  store ptr @.str.2, ptr %u, align 8
+  %v.s.1 = alloca ptr, align 8
+  %v.t.2 = alloca ptr, align 8
+  %v.u.3 = alloca ptr, align 8
+  store ptr @.str.0, ptr %v.s.1, align 8
+  store ptr @.str.1, ptr %v.t.2, align 8
+  store ptr @.str.2, ptr %v.u.3, align 8
   ret i64 0
 }
+

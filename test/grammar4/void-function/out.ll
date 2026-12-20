@@ -8,30 +8,27 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define void @log(ptr %0) {
 entry:
-  %msg = alloca ptr, align 8
-  store ptr %0, ptr %msg, align 8
-  %msg1 = load ptr, ptr %msg, align 8
-  %calltmp = call i64 @println_string(ptr %msg1)
+  %v.msg.1 = alloca ptr, align 8
+  store ptr %0, ptr %v.msg.1, align 8
+  %t.2 = load ptr, ptr %v.msg.1, align 8
+  call void @println_string(ptr %t.2)
   ret void
 }
-
-declare i64 @println_string(i64)
 
 define void @maybe(i1 %0) {
 entry:
-  %skip = alloca i1, align 1
-  store i1 %0, ptr %skip, align 1
-  %skip1 = load i1, ptr %skip, align 1
-  br i1 %skip1, label %then, label %ifmerge
-
-then:                                             ; preds = %entry
+  %v.skip.3 = alloca i1, align 1
+  store i1 %0, ptr %v.skip.3, align 1
+  %t.4 = load i1, ptr %v.skip.3, align 1
+  br i1 %t.4, label %if.then.1, label %if.end.2
+if.then.1:
   ret void
-  br label %ifmerge
-
-ifmerge:                                          ; preds = %then, %entry
-  %calltmp = call i64 @println_string(ptr @.str.0)
+if.end.2:
+  call void @println_string(ptr @.str.0)
   ret void
 }
+
+declare void @println_string(ptr)
 
 define i64 @main() {
 entry:
@@ -39,3 +36,4 @@ entry:
   call void @maybe(i1 true)
   ret i64 0
 }
+

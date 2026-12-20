@@ -5,11 +5,13 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %a = alloca i1, align 1
-  store i1 true, ptr %a, align 1
-  %b = alloca i1, align 1
-  store i1 false, ptr %b, align 1
-  %cmp = alloca i1, align 1
-  store i1 true, ptr %cmp, align 1
+  %v.a.1 = alloca i1, align 1
+  %v.b.2 = alloca i1, align 1
+  %v.cmp.4 = alloca i1, align 1
+  store i1 true, ptr %v.a.1, align 1
+  store i1 false, ptr %v.b.2, align 1
+  %t.3 = icmp eq i64 1, 1
+  store i1 %t.3, ptr %v.cmp.4, align 1
   ret i64 0
 }
+

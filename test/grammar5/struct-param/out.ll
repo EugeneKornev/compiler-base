@@ -7,43 +7,44 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @dotProduct(%Point %0, %Point %1) {
 entry:
-  %a = alloca %Point, align 8
-  store %Point %0, ptr %a, align 8
-  %b = alloca %Point, align 8
-  store %Point %1, ptr %b, align 8
-  %fieldaddr = getelementptr inbounds nuw %Point, ptr %a, i32 0, i32 0
-  %fieldtmp = load i64, ptr %fieldaddr, align 8
-  %fieldaddr1 = getelementptr inbounds nuw %Point, ptr %b, i32 0, i32 0
-  %fieldtmp2 = load i64, ptr %fieldaddr1, align 8
-  %multmp = mul i64 %fieldtmp, %fieldtmp2
-  %fieldaddr3 = getelementptr inbounds nuw %Point, ptr %a, i32 0, i32 1
-  %fieldtmp4 = load i64, ptr %fieldaddr3, align 8
-  %fieldaddr5 = getelementptr inbounds nuw %Point, ptr %b, i32 0, i32 1
-  %fieldtmp6 = load i64, ptr %fieldaddr5, align 8
-  %multmp7 = mul i64 %fieldtmp4, %fieldtmp6
-  %addtmp = add i64 %multmp, %multmp7
-  ret i64 %addtmp
+  %v.a.1 = alloca %Point, align 8
+  %v.b.2 = alloca %Point, align 8
+  store %Point %0, ptr %v.a.1, align 8
+  store %Point %1, ptr %v.b.2, align 8
+  %t.3 = getelementptr inbounds nuw %Point, ptr %v.a.1, i32 0, i32 0
+  %t.4 = load i64, ptr %t.3, align 8
+  %t.5 = getelementptr inbounds nuw %Point, ptr %v.b.2, i32 0, i32 0
+  %t.6 = load i64, ptr %t.5, align 8
+  %t.7 = mul i64 %t.4, %t.6
+  %t.8 = getelementptr inbounds nuw %Point, ptr %v.a.1, i32 0, i32 1
+  %t.9 = load i64, ptr %t.8, align 8
+  %t.10 = getelementptr inbounds nuw %Point, ptr %v.b.2, i32 0, i32 1
+  %t.11 = load i64, ptr %t.10, align 8
+  %t.12 = mul i64 %t.9, %t.11
+  %t.13 = add i64 %t.7, %t.12
+  ret i64 %t.13
 }
 
 define i64 @main() {
 entry:
-  %p1 = alloca %Point, align 8
-  store %Point zeroinitializer, ptr %p1, align 8
-  %p2 = alloca %Point, align 8
-  store %Point zeroinitializer, ptr %p2, align 8
-  %fieldaddr = getelementptr inbounds nuw %Point, ptr %p1, i32 0, i32 0
-  store i64 1, ptr %fieldaddr, align 8
-  %fieldaddr1 = getelementptr inbounds nuw %Point, ptr %p1, i32 0, i32 1
-  store i64 2, ptr %fieldaddr1, align 8
-  %fieldaddr2 = getelementptr inbounds nuw %Point, ptr %p2, i32 0, i32 0
-  store i64 3, ptr %fieldaddr2, align 8
-  %fieldaddr3 = getelementptr inbounds nuw %Point, ptr %p2, i32 0, i32 1
-  store i64 4, ptr %fieldaddr3, align 8
-  %result = alloca i64, align 8
-  %p14 = load %Point, ptr %p1, align 8
-  %p25 = load %Point, ptr %p2, align 8
-  %calltmp = call i64 @dotProduct(%Point %p14, %Point %p25)
-  store i64 %calltmp, ptr %result, align 8
-  %result6 = load i64, ptr %result, align 8
-  ret i64 %result6
+  %v.p1.14 = alloca %Point, align 8
+  %v.p2.15 = alloca %Point, align 8
+  %v.result.23 = alloca i64, align 8
+  store %Point zeroinitializer, ptr %v.p1.14, align 8
+  store %Point zeroinitializer, ptr %v.p2.15, align 8
+  %t.16 = getelementptr inbounds nuw %Point, ptr %v.p1.14, i32 0, i32 0
+  store i64 1, ptr %t.16, align 8
+  %t.17 = getelementptr inbounds nuw %Point, ptr %v.p1.14, i32 0, i32 1
+  store i64 2, ptr %t.17, align 8
+  %t.18 = getelementptr inbounds nuw %Point, ptr %v.p2.15, i32 0, i32 0
+  store i64 3, ptr %t.18, align 8
+  %t.19 = getelementptr inbounds nuw %Point, ptr %v.p2.15, i32 0, i32 1
+  store i64 4, ptr %t.19, align 8
+  %t.20 = load %Point, ptr %v.p1.14, align 8
+  %t.21 = load %Point, ptr %v.p2.15, align 8
+  %t.22 = call i64 @dotProduct(%Point %t.20, %Point %t.21)
+  store i64 %t.22, ptr %v.result.23, align 8
+  %t.24 = load i64, ptr %v.result.23, align 8
+  ret i64 %t.24
 }
+
