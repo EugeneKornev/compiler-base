@@ -4,7 +4,6 @@ class Parser(tokenList: List[Token]):
   private val tokens: Vector[Token] = tokenList.toVector
   private var pos = 0
 
-  // Struct names are collected up front so they can be used before their definition.
   private val structNames: Set[String] =
     tokens.indices.iterator
       .filter(i => tokens(i).tokenType == TokenType.STRUCT && i + 1 < tokens.size && tokens(i + 1).tokenType == TokenType.IDENT)
@@ -99,9 +98,6 @@ class Parser(tokenList: List[Token]):
 
   private val TypeKinds = Set("INT8", "INT16", "INT32", "INT64", "BOOL", "STRING")
 
-    // Parses a type: primitive | struct name, followed by any number of [N] suffixes.
-  // The leftmost suffix is the outermost array: Int64[2][3] -> Array[2](Array[3](Int64)).
-  // 'Void' is accepted only when voidOk is true (return position).
   private def parseTypeWith(voidOk: Boolean): String =
     val t = current
     val base: String =
@@ -129,8 +125,6 @@ class Parser(tokenList: List[Token]):
       advance()
       if at("INT") then
         val nt = advance()
-        // grammar5 allows any INTEGER_LITERAL, including 0: [0 x T] is valid LLVM.
-        // nt.value is None only when the literal overflows Int64 (lexer already reported it).
         nt.value match
           case Some(n) if n >= 0 => dims = dims :+ n
           case _ =>
@@ -246,9 +240,6 @@ class Parser(tokenList: List[Token]):
       fail(defToken.line, defToken.column, s"function '${h.name.name}' may finish without returning a value")
     FuncDecl(h.name, h.params, body, h.returnType, defToken.line, defToken.column)
 
-  // struct Name { field: Type; ... }
-  // Recovery: a missing ';' after a field is reported and parsing continues with the next
-  // token; unexpected tokens inside the body are skipped until the closing '}'.
   private def parseStructDeclaration(): ASTNode =
     val structToken = advance()
 
@@ -329,7 +320,6 @@ class Parser(tokenList: List[Token]):
     if !hasMain then
       fail(program.line, program.column, "no 'main' function defined")
 
-    // Calls must target a function name; Void calls may only be used as statements.
     def walk(n: ASTNode, isStmt: Boolean): Unit =
       n match
         case c: Call =>
@@ -444,8 +434,6 @@ class Parser(tokenList: List[Token]):
     expectSemi()
     Continue(t.line, t.column)
 
-  // val|var IDENT ':' Type [ '=' expr ] ';'
-  // The type annotation is required; the initializer is optional (zero-initialized).
   private def parseDeclare(): ASTNode =
     val mutToken = advance()
     val mut = if mutToken.tokenType.kind == "VAR" then "var" else "val"
@@ -474,7 +462,6 @@ class Parser(tokenList: List[Token]):
     if ident.name.nonEmpty then declare(ident.name, mut, ident.line, ident.column)
     Declare(mut, ident, init, mutToken.line, mutToken.column, declType)
 
-  // Parses an expression; if followed by '=', it becomes an assignment to an lvalue.
   private def parseExprOrAssign(): ASTNode =
     val expr = parseExpression()
     if at("ASSIGN") then
@@ -542,7 +529,7 @@ class Parser(tokenList: List[Token]):
     leftAssoc(Set("PLUS", "MINUS"))(() => parseMultiplicative())
 
   private def parseMultiplicative(): ASTNode =
-    leftAssoc(Set("MULT", "DIV"))(() => parseUnary())
+    leftAssoc(Set("MULT", "DIV", "MOD"))(() => parseUnary())
 
   private def parseUnary(): ASTNode =
     if at("NOT") || at("MINUS") then
@@ -552,8 +539,6 @@ class Parser(tokenList: List[Token]):
     else
       parsePostfix()
 
-  // primary { '(' args ')' | '.' IDENT | '[' expr ']' }, left to right.
-  // Field names after '.' are not variable references and are not scope-checked.
   private def parsePostfix(): ASTNode =
     var calleeOk = at("IDENT") && peekKind(1) == "LPAREN"
     var left: ASTNode =

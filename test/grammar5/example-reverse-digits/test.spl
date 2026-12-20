@@ -1,0 +1,30 @@
+extern def putchar(c: Int64): Int64;
+
+def printInt(n: Int64): Int64 {
+    if (n < 0) {
+        putchar(45);
+        printInt(-n);
+    } else {
+        if (n >= 10) {
+            printInt(n / 10);
+        }
+        putchar(48 + n % 10);
+    }
+    return 0;
+}
+
+def reverse(n: Int64): Int64 {
+    var r: Int64 = 0;
+    var v: Int64 = n;
+    while (v > 0) {
+        r = r * 10 + v % 10;
+        v = v / 10;
+    }
+    return r;
+}
+
+def main(): Int64 {
+    printInt(reverse(1234));
+    putchar(10);
+    return 0;
+}

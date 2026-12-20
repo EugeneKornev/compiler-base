@@ -45,6 +45,7 @@ class Lexer(source: String):
       case '-' => makeToken(TokenType.MINUS, "-", startCol)
       case '*' => makeToken(TokenType.STAR, "*", startCol)
       case '/' => makeToken(TokenType.SLASH, "/", startCol)
+      case '%' => makeToken(TokenType.MOD, "%", startCol)
       case '(' => makeToken(TokenType.LPAREN, "(", startCol)
       case ')' => makeToken(TokenType.RPAREN, ")", startCol)
       case '{' => makeToken(TokenType.LBRACE, "{", startCol)

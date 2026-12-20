@@ -5,21 +5,22 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @add(i64 %0, i64 %1) {
 entry:
-  %a = alloca i64, align 8
-  store i64 %0, ptr %a, align 8
-  %b = alloca i64, align 8
-  store i64 %1, ptr %b, align 8
-  %a1 = load i64, ptr %a, align 8
-  %b2 = load i64, ptr %b, align 8
-  %addtmp = add i64 %a1, %b2
-  ret i64 %addtmp
+  %v.a.1 = alloca i64, align 8
+  %v.b.2 = alloca i64, align 8
+  store i64 %0, ptr %v.a.1, align 8
+  store i64 %1, ptr %v.b.2, align 8
+  %t.3 = load i64, ptr %v.a.1, align 8
+  %t.4 = load i64, ptr %v.b.2, align 8
+  %t.5 = add i64 %t.3, %t.4
+  ret i64 %t.5
 }
 
 define i64 @main() {
 entry:
-  %result = alloca i64, align 8
-  %calltmp = call i64 @add(i64 3, i64 4)
-  store i64 %calltmp, ptr %result, align 8
-  %result1 = load i64, ptr %result, align 8
-  ret i64 %result1
+  %v.result.7 = alloca i64, align 8
+  %t.6 = call i64 @add(i64 3, i64 4)
+  store i64 %t.6, ptr %v.result.7, align 8
+  %t.8 = load i64, ptr %v.result.7, align 8
+  ret i64 %t.8
 }
+

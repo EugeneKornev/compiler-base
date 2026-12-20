@@ -1,0 +1,42 @@
+extern def putchar(c: Int64): Int64;
+
+def printInt(n: Int64): Int64 {
+    if (n < 0) {
+        putchar(45);
+        printInt(-n);
+    } else {
+        if (n >= 10) {
+            printInt(n / 10);
+        }
+        putchar(48 + n % 10);
+    }
+    return 0;
+}
+
+def isPrime(n: Int64): Bool {
+    if (n < 2) {
+        return false;
+    }
+    var i: Int64 = 2;
+    while (i * i <= n) {
+        if (n % i == 0) {
+            return false;
+        }
+        i = i + 1;
+    }
+    return true;
+}
+
+def main(): Int64 {
+    var count: Int64 = 0;
+    var n: Int64 = 1;
+    while (count < 10) {
+        n = n + 1;
+        if (isPrime(n)) {
+            count = count + 1;
+        }
+    }
+    printInt(n);
+    putchar(10);
+    return 0;
+}

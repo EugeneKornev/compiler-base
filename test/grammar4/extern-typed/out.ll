@@ -7,6 +7,7 @@ declare i64 @putchar(i8)
 
 define i64 @main() {
 entry:
-  %calltmp = call i64 @putchar(i8 65)
+  %t.1 = call i64 @putchar(i8 65)
   ret i64 0
 }
+

@@ -13,3 +13,4 @@ entry:
   call void @foo()
   ret i64 0
 }
+

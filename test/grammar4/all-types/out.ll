@@ -7,18 +7,19 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %a = alloca i8, align 1
-  store i8 1, ptr %a, align 1
-  %b = alloca i16, align 2
-  store i16 2, ptr %b, align 2
-  %c = alloca i32, align 4
-  store i32 3, ptr %c, align 4
-  %d = alloca i64, align 8
-  store i64 4, ptr %d, align 8
-  %e = alloca i1, align 1
-  store i1 true, ptr %e, align 1
-  %f = alloca ptr, align 8
-  store ptr @.str.0, ptr %f, align 8
-  %d1 = load i64, ptr %d, align 8
-  ret i64 %d1
+  %v.a.1 = alloca i8, align 1
+  %v.b.2 = alloca i16, align 2
+  %v.c.3 = alloca i32, align 4
+  %v.d.4 = alloca i64, align 8
+  %v.e.5 = alloca i1, align 1
+  %v.f.6 = alloca ptr, align 8
+  store i8 1, ptr %v.a.1, align 1
+  store i16 2, ptr %v.b.2, align 2
+  store i32 3, ptr %v.c.3, align 4
+  store i64 4, ptr %v.d.4, align 8
+  store i1 true, ptr %v.e.5, align 1
+  store ptr @.str.0, ptr %v.f.6, align 8
+  %t.7 = load i64, ptr %v.d.4, align 8
+  ret i64 %t.7
 }
+

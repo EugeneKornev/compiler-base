@@ -9,37 +9,38 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %m = alloca %Mixed, align 8
-  store %Mixed zeroinitializer, ptr %m, align 8
-  %fieldaddr = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 0
-  store i8 1, ptr %fieldaddr, align 1
-  %fieldaddr1 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 1
-  store i16 2, ptr %fieldaddr1, align 2
-  %fieldaddr2 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 2
-  store i32 3, ptr %fieldaddr2, align 4
-  %fieldaddr3 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 3
-  store i64 4, ptr %fieldaddr3, align 8
-  %fieldaddr4 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 4
-  store i1 true, ptr %fieldaddr4, align 1
-  %fieldaddr5 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 5
-  store ptr @.str.0, ptr %fieldaddr5, align 8
-  %result = alloca i64, align 8
-  store i64 0, ptr %result, align 8
-  %fieldaddr6 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 0
-  %fieldtmp = load i8, ptr %fieldaddr6, align 1
-  %sexttmp = sext i8 %fieldtmp to i64
-  %fieldaddr7 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 1
-  %fieldtmp8 = load i16, ptr %fieldaddr7, align 2
-  %sexttmp9 = sext i16 %fieldtmp8 to i64
-  %addtmp = add i64 %sexttmp, %sexttmp9
-  %fieldaddr10 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 2
-  %fieldtmp11 = load i32, ptr %fieldaddr10, align 4
-  %sexttmp12 = sext i32 %fieldtmp11 to i64
-  %addtmp13 = add i64 %addtmp, %sexttmp12
-  %fieldaddr14 = getelementptr inbounds nuw %Mixed, ptr %m, i32 0, i32 3
-  %fieldtmp15 = load i64, ptr %fieldaddr14, align 8
-  %addtmp16 = add i64 %addtmp13, %fieldtmp15
-  store i64 %addtmp16, ptr %result, align 8
-  %result17 = load i64, ptr %result, align 8
-  ret i64 %result17
+  %v.m.1 = alloca %Mixed, align 8
+  %v.result.8 = alloca i64, align 8
+  store %Mixed zeroinitializer, ptr %v.m.1, align 8
+  %t.2 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 0
+  store i8 1, ptr %t.2, align 1
+  %t.3 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 1
+  store i16 2, ptr %t.3, align 2
+  %t.4 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 2
+  store i32 3, ptr %t.4, align 4
+  %t.5 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 3
+  store i64 4, ptr %t.5, align 8
+  %t.6 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 4
+  store i1 true, ptr %t.6, align 1
+  %t.7 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 5
+  store ptr @.str.0, ptr %t.7, align 8
+  store i64 0, ptr %v.result.8, align 8
+  %t.9 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 0
+  %t.10 = load i8, ptr %t.9, align 1
+  %t.11 = sext i8 %t.10 to i64
+  %t.12 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 1
+  %t.13 = load i16, ptr %t.12, align 2
+  %t.14 = sext i16 %t.13 to i64
+  %t.15 = add i64 %t.11, %t.14
+  %t.16 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 2
+  %t.17 = load i32, ptr %t.16, align 4
+  %t.18 = sext i32 %t.17 to i64
+  %t.19 = add i64 %t.15, %t.18
+  %t.20 = getelementptr inbounds nuw %Mixed, ptr %v.m.1, i32 0, i32 3
+  %t.21 = load i64, ptr %t.20, align 8
+  %t.22 = add i64 %t.19, %t.21
+  store i64 %t.22, ptr %v.result.8, align 8
+  %t.23 = load i64, ptr %v.result.8, align 8
+  ret i64 %t.23
 }
+

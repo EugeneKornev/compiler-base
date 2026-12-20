@@ -7,30 +7,31 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %p = alloca %Pair, align 8
-  store %Pair zeroinitializer, ptr %p, align 8
-  %arr = alloca [4 x i64], align 8
-  store [4 x i64] zeroinitializer, ptr %arr, align 8
-  %fieldaddr = getelementptr inbounds nuw %Pair, ptr %p, i32 0, i32 0
-  store i64 10, ptr %fieldaddr, align 8
-  %fieldaddr1 = getelementptr inbounds nuw %Pair, ptr %p, i32 0, i32 1
-  store i64 20, ptr %fieldaddr1, align 8
-  %subsaddr = getelementptr [4 x i64], ptr %arr, i32 0, i64 0
-  %fieldaddr2 = getelementptr inbounds nuw %Pair, ptr %p, i32 0, i32 0
-  %fieldtmp = load i64, ptr %fieldaddr2, align 8
-  store i64 %fieldtmp, ptr %subsaddr, align 8
-  %subsaddr3 = getelementptr [4 x i64], ptr %arr, i32 0, i64 1
-  %fieldaddr4 = getelementptr inbounds nuw %Pair, ptr %p, i32 0, i32 1
-  %fieldtmp5 = load i64, ptr %fieldaddr4, align 8
-  store i64 %fieldtmp5, ptr %subsaddr3, align 8
-  %fieldaddr6 = getelementptr inbounds nuw %Pair, ptr %p, i32 0, i32 0
-  %subsaddr7 = getelementptr [4 x i64], ptr %arr, i32 0, i64 0
-  %substmp = load i64, ptr %subsaddr7, align 8
-  %subsaddr8 = getelementptr [4 x i64], ptr %arr, i32 0, i64 1
-  %substmp9 = load i64, ptr %subsaddr8, align 8
-  %addtmp = add i64 %substmp, %substmp9
-  store i64 %addtmp, ptr %fieldaddr6, align 8
-  %fieldaddr10 = getelementptr inbounds nuw %Pair, ptr %p, i32 0, i32 0
-  %fieldtmp11 = load i64, ptr %fieldaddr10, align 8
-  ret i64 %fieldtmp11
+  %v.p.1 = alloca %Pair, align 8
+  %v.arr.2 = alloca [4 x i64], align 8
+  store %Pair zeroinitializer, ptr %v.p.1, align 8
+  store [4 x i64] zeroinitializer, ptr %v.arr.2, align 8
+  %t.3 = getelementptr inbounds nuw %Pair, ptr %v.p.1, i32 0, i32 0
+  store i64 10, ptr %t.3, align 8
+  %t.4 = getelementptr inbounds nuw %Pair, ptr %v.p.1, i32 0, i32 1
+  store i64 20, ptr %t.4, align 8
+  %t.5 = getelementptr [4 x i64], ptr %v.arr.2, i32 0, i64 0
+  %t.6 = getelementptr inbounds nuw %Pair, ptr %v.p.1, i32 0, i32 0
+  %t.7 = load i64, ptr %t.6, align 8
+  store i64 %t.7, ptr %t.5, align 8
+  %t.8 = getelementptr [4 x i64], ptr %v.arr.2, i32 0, i64 1
+  %t.9 = getelementptr inbounds nuw %Pair, ptr %v.p.1, i32 0, i32 1
+  %t.10 = load i64, ptr %t.9, align 8
+  store i64 %t.10, ptr %t.8, align 8
+  %t.11 = getelementptr inbounds nuw %Pair, ptr %v.p.1, i32 0, i32 0
+  %t.12 = getelementptr [4 x i64], ptr %v.arr.2, i32 0, i64 0
+  %t.13 = load i64, ptr %t.12, align 8
+  %t.14 = getelementptr [4 x i64], ptr %v.arr.2, i32 0, i64 1
+  %t.15 = load i64, ptr %t.14, align 8
+  %t.16 = add i64 %t.13, %t.15
+  store i64 %t.16, ptr %t.11, align 8
+  %t.17 = getelementptr inbounds nuw %Pair, ptr %v.p.1, i32 0, i32 0
+  %t.18 = load i64, ptr %t.17, align 8
+  ret i64 %t.18
 }
+

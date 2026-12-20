@@ -7,39 +7,40 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %points = alloca [3 x %Point], align 8
-  store [3 x %Point] zeroinitializer, ptr %points, align 8
-  %subsaddr = getelementptr [3 x %Point], ptr %points, i32 0, i64 0
-  %fieldaddr = getelementptr inbounds nuw %Point, ptr %subsaddr, i32 0, i32 0
-  store i64 1, ptr %fieldaddr, align 8
-  %subsaddr1 = getelementptr [3 x %Point], ptr %points, i32 0, i64 0
-  %fieldaddr2 = getelementptr inbounds nuw %Point, ptr %subsaddr1, i32 0, i32 1
-  store i64 2, ptr %fieldaddr2, align 8
-  %subsaddr3 = getelementptr [3 x %Point], ptr %points, i32 0, i64 1
-  %fieldaddr4 = getelementptr inbounds nuw %Point, ptr %subsaddr3, i32 0, i32 0
-  store i64 3, ptr %fieldaddr4, align 8
-  %subsaddr5 = getelementptr [3 x %Point], ptr %points, i32 0, i64 1
-  %fieldaddr6 = getelementptr inbounds nuw %Point, ptr %subsaddr5, i32 0, i32 1
-  store i64 4, ptr %fieldaddr6, align 8
-  %subsaddr7 = getelementptr [3 x %Point], ptr %points, i32 0, i64 2
-  %fieldaddr8 = getelementptr inbounds nuw %Point, ptr %subsaddr7, i32 0, i32 0
-  store i64 5, ptr %fieldaddr8, align 8
-  %subsaddr9 = getelementptr [3 x %Point], ptr %points, i32 0, i64 2
-  %fieldaddr10 = getelementptr inbounds nuw %Point, ptr %subsaddr9, i32 0, i32 1
-  store i64 6, ptr %fieldaddr10, align 8
-  %sum = alloca i64, align 8
-  %subsaddr11 = getelementptr [3 x %Point], ptr %points, i32 0, i64 0
-  %fieldaddr12 = getelementptr inbounds nuw %Point, ptr %subsaddr11, i32 0, i32 0
-  %fieldtmp = load i64, ptr %fieldaddr12, align 8
-  %subsaddr13 = getelementptr [3 x %Point], ptr %points, i32 0, i64 0
-  %fieldaddr14 = getelementptr inbounds nuw %Point, ptr %subsaddr13, i32 0, i32 1
-  %fieldtmp15 = load i64, ptr %fieldaddr14, align 8
-  %addtmp = add i64 %fieldtmp, %fieldtmp15
-  %subsaddr16 = getelementptr [3 x %Point], ptr %points, i32 0, i64 1
-  %fieldaddr17 = getelementptr inbounds nuw %Point, ptr %subsaddr16, i32 0, i32 0
-  %fieldtmp18 = load i64, ptr %fieldaddr17, align 8
-  %addtmp19 = add i64 %addtmp, %fieldtmp18
-  store i64 %addtmp19, ptr %sum, align 8
-  %sum20 = load i64, ptr %sum, align 8
-  ret i64 %sum20
+  %v.points.1 = alloca [3 x %Point], align 8
+  %v.sum.25 = alloca i64, align 8
+  store [3 x %Point] zeroinitializer, ptr %v.points.1, align 8
+  %t.2 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 0
+  %t.3 = getelementptr inbounds nuw %Point, ptr %t.2, i32 0, i32 0
+  store i64 1, ptr %t.3, align 8
+  %t.4 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 0
+  %t.5 = getelementptr inbounds nuw %Point, ptr %t.4, i32 0, i32 1
+  store i64 2, ptr %t.5, align 8
+  %t.6 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 1
+  %t.7 = getelementptr inbounds nuw %Point, ptr %t.6, i32 0, i32 0
+  store i64 3, ptr %t.7, align 8
+  %t.8 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 1
+  %t.9 = getelementptr inbounds nuw %Point, ptr %t.8, i32 0, i32 1
+  store i64 4, ptr %t.9, align 8
+  %t.10 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 2
+  %t.11 = getelementptr inbounds nuw %Point, ptr %t.10, i32 0, i32 0
+  store i64 5, ptr %t.11, align 8
+  %t.12 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 2
+  %t.13 = getelementptr inbounds nuw %Point, ptr %t.12, i32 0, i32 1
+  store i64 6, ptr %t.13, align 8
+  %t.14 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 0
+  %t.15 = getelementptr inbounds nuw %Point, ptr %t.14, i32 0, i32 0
+  %t.16 = load i64, ptr %t.15, align 8
+  %t.17 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 0
+  %t.18 = getelementptr inbounds nuw %Point, ptr %t.17, i32 0, i32 1
+  %t.19 = load i64, ptr %t.18, align 8
+  %t.20 = add i64 %t.16, %t.19
+  %t.21 = getelementptr [3 x %Point], ptr %v.points.1, i32 0, i64 1
+  %t.22 = getelementptr inbounds nuw %Point, ptr %t.21, i32 0, i32 0
+  %t.23 = load i64, ptr %t.22, align 8
+  %t.24 = add i64 %t.20, %t.23
+  store i64 %t.24, ptr %v.sum.25, align 8
+  %t.26 = load i64, ptr %v.sum.25, align 8
+  ret i64 %t.26
 }
+

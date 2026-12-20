@@ -32,13 +32,11 @@ trait ASTNode:
 case class Program(elems: List[ASTNode], line: Int, column: Int) extends ASTNode:
   def kind = "Program"
 
-// elems = [ident] or [ident, init]. Struct fields are Declare nodes with mut = "val".
 case class Declare(mut: String, ident: Ident, init: Option[ASTNode], line: Int, column: Int, declType: Option[String] = None) extends ASTNode:
   def kind = "Declare"
   def elems: List[ASTNode] = ident :: init.toList
   override def extraFieldsStr = s""", "mut": "$mut"""" + Json.optField("type", declType)
 
-// elems = [target, value]; target is Ident, FieldAccess or Subscript.
 case class Assign(target: ASTNode, expr: ASTNode, line: Int, column: Int) extends ASTNode:
   def kind = "Assign"
   def elems = List(target, expr)

@@ -5,39 +5,40 @@ target triple = "x86_64-unknown-linux-gnu"
 
 define i64 @main() {
 entry:
-  %matrix = alloca [2 x [3 x i64]], align 8
-  store [2 x [3 x i64]] zeroinitializer, ptr %matrix, align 8
-  %subsaddr = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 0
-  %subsaddr1 = getelementptr [3 x i64], ptr %subsaddr, i32 0, i64 0
-  store i64 1, ptr %subsaddr1, align 8
-  %subsaddr2 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 0
-  %subsaddr3 = getelementptr [3 x i64], ptr %subsaddr2, i32 0, i64 1
-  store i64 2, ptr %subsaddr3, align 8
-  %subsaddr4 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 0
-  %subsaddr5 = getelementptr [3 x i64], ptr %subsaddr4, i32 0, i64 2
-  store i64 3, ptr %subsaddr5, align 8
-  %subsaddr6 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 1
-  %subsaddr7 = getelementptr [3 x i64], ptr %subsaddr6, i32 0, i64 0
-  store i64 4, ptr %subsaddr7, align 8
-  %subsaddr8 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 1
-  %subsaddr9 = getelementptr [3 x i64], ptr %subsaddr8, i32 0, i64 1
-  store i64 5, ptr %subsaddr9, align 8
-  %subsaddr10 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 1
-  %subsaddr11 = getelementptr [3 x i64], ptr %subsaddr10, i32 0, i64 2
-  store i64 6, ptr %subsaddr11, align 8
-  %sum = alloca i64, align 8
-  %subsaddr12 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 0
-  %subsaddr13 = getelementptr [3 x i64], ptr %subsaddr12, i32 0, i64 0
-  %substmp = load i64, ptr %subsaddr13, align 8
-  %subsaddr14 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 0
-  %subsaddr15 = getelementptr [3 x i64], ptr %subsaddr14, i32 0, i64 1
-  %substmp16 = load i64, ptr %subsaddr15, align 8
-  %addtmp = add i64 %substmp, %substmp16
-  %subsaddr17 = getelementptr [2 x [3 x i64]], ptr %matrix, i32 0, i64 1
-  %subsaddr18 = getelementptr [3 x i64], ptr %subsaddr17, i32 0, i64 2
-  %substmp19 = load i64, ptr %subsaddr18, align 8
-  %addtmp20 = add i64 %addtmp, %substmp19
-  store i64 %addtmp20, ptr %sum, align 8
-  %sum21 = load i64, ptr %sum, align 8
-  ret i64 %sum21
+  %v.matrix.1 = alloca [2 x [3 x i64]], align 8
+  %v.sum.25 = alloca i64, align 8
+  store [2 x [3 x i64]] zeroinitializer, ptr %v.matrix.1, align 8
+  %t.2 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 0
+  %t.3 = getelementptr [3 x i64], ptr %t.2, i32 0, i64 0
+  store i64 1, ptr %t.3, align 8
+  %t.4 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 0
+  %t.5 = getelementptr [3 x i64], ptr %t.4, i32 0, i64 1
+  store i64 2, ptr %t.5, align 8
+  %t.6 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 0
+  %t.7 = getelementptr [3 x i64], ptr %t.6, i32 0, i64 2
+  store i64 3, ptr %t.7, align 8
+  %t.8 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 1
+  %t.9 = getelementptr [3 x i64], ptr %t.8, i32 0, i64 0
+  store i64 4, ptr %t.9, align 8
+  %t.10 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 1
+  %t.11 = getelementptr [3 x i64], ptr %t.10, i32 0, i64 1
+  store i64 5, ptr %t.11, align 8
+  %t.12 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 1
+  %t.13 = getelementptr [3 x i64], ptr %t.12, i32 0, i64 2
+  store i64 6, ptr %t.13, align 8
+  %t.14 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 0
+  %t.15 = getelementptr [3 x i64], ptr %t.14, i32 0, i64 0
+  %t.16 = load i64, ptr %t.15, align 8
+  %t.17 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 0
+  %t.18 = getelementptr [3 x i64], ptr %t.17, i32 0, i64 1
+  %t.19 = load i64, ptr %t.18, align 8
+  %t.20 = add i64 %t.16, %t.19
+  %t.21 = getelementptr [2 x [3 x i64]], ptr %v.matrix.1, i32 0, i64 1
+  %t.22 = getelementptr [3 x i64], ptr %t.21, i32 0, i64 2
+  %t.23 = load i64, ptr %t.22, align 8
+  %t.24 = add i64 %t.20, %t.23
+  store i64 %t.24, ptr %v.sum.25, align 8
+  %t.26 = load i64, ptr %v.sum.25, align 8
+  ret i64 %t.26
 }
+

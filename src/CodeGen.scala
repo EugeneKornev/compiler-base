@@ -42,7 +42,6 @@ class CodeGen:
   private def isInt(t: String): Boolean = IntTypes.contains(t)
   private def isCmp(op: String): Boolean = CmpOps.contains(op)
 
-  // "Array[N](Elem)" -> (N, Elem). The leftmost bracket is the outermost array.
   private def arrayParts(t: String): Option[(Long, String)] =
     if !t.startsWith("Array[") then None
     else
@@ -100,11 +99,9 @@ class CodeGen:
     case _ if isAggregate(t) => "zeroinitializer"
     case _        => "0"
 
-  // Size as a constant expression, so padding never has to be computed by hand.
   private def sizeOf(t: String): String =
     s"ptrtoint (ptr getelementptr (${llvm(t)}, ptr null, i32 1) to i64)"
 
-  // Conservative size estimate (no padding), capped at MaxBytes + 1, used only to reject huge types.
   private def approxBytes(t: String, depth: Int = 0): BigInt =
     if depth > MaxDepth then MaxBytes + 1
     else
@@ -233,7 +230,6 @@ class CodeGen:
     ensureMemcpy()
     emit(s"call void @llvm.memcpy.p0.p0.i64(ptr align 1 $dst, ptr align 1 $src, i64 ${sizeOf(t)}, i1 false)")
 
-  // A struct type contains itself by value somewhere in its fields (infinite size).
   private def containsSelf(name: String): Boolean =
     var seen = Set[String]()
     def visit(t: String): Boolean =
@@ -414,7 +410,6 @@ class CodeGen:
         val v = expr(a.expr, Some(t))
         val value = coerce(v, t, a)
         if isAggregate(t) then
-          // Materialize the value, then copy it into place with memcpy (value semantics).
           tmpCounter += 1
           val tmp = s"%v.copy.$tmpCounter"
           allocas.append(s"  $tmp = alloca ${llvm(t)}, align ${align(t)}\n")
@@ -491,15 +486,11 @@ class CodeGen:
         error(e, s"condition must produce a value, got ${v.tpe}")
         "false"
 
-  // ---- Addresses and values ----
-
   private def loadFrom(ptr: String, t: String): Typed =
     val r = fresh()
     emit(s"$r = load ${llvm(t)}, ptr $ptr, align ${align(t)}")
     Typed(r, t)
 
-  // Address of an lvalue (Ident, FieldAccess, Subscript). Any other expression is
-  // evaluated into a temporary, so `f().x` and `makePoint(1, 2).x` work as reads.
   private def genAddress(n: ASTNode): Option[(String, String)] = n match
     case Ident(name, _, _) =>
       lookup(name) match
@@ -559,8 +550,6 @@ class CodeGen:
       allocas.append(s"  $ptr = alloca ${llvm(v.tpe)}, align ${align(v.tpe)}\n")
       emit(s"store ${llvm(v.tpe)} ${v.value}, ptr $ptr, align ${align(v.tpe)}")
       Some((ptr, v.tpe))
-
-  // ---- Type inference (no code emitted) ----
 
   private def inferType(n: ASTNode, expected: Option[String]): Option[String] = n match
     case _: IntLiteral                    => None
@@ -639,7 +628,6 @@ class CodeGen:
       error(n, s"cannot generate code for node '${n.kind}'")
       dummy(expected)
 
-  // Only integer<->integer and Bool<->integer casts are allowed; aggregates never cast.
   private def convert(v: Typed, target: String, n: ASTNode): Typed =
     if isAggregate(v.tpe) || isAggregate(target) then
       error(n, s"cannot cast ${v.tpe} to $target")
@@ -742,6 +730,7 @@ class CodeGen:
         case "-" => "sub"
         case "*" => "mul"
         case "/" => "sdiv"
+        case "%" => "srem"
         case _ =>
           error(n, s"unknown operator '$op'")
           "add"
